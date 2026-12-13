@@ -15,9 +15,9 @@ mod tests {
     #[test]
     fn you_can_assert_eq() {
         // TODO: Test the function `power_of_2` with some values.
-        assert_eq!();
-        assert_eq!();
-        assert_eq!();
-        assert_eq!();
+        assert_eq!(256, power_of_2(8));
+        assert_eq!(65_536, power_of_2(16));
+        assert_eq!(4_294_967_296, power_of_2(32));
+        assert_eq!(9_223_372_036_854_775_808, power_of_2(63));
     }
 }
