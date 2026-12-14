@@ -28,13 +28,9 @@ fn count_for(map: &HashMap<String, Progress>, value: Progress) -> usize {
 fn count_iterator(map: &HashMap<String, Progress>, value: Progress) -> usize {
     // `map` is a hash map with `String` keys and `Progress` values.
     // map = { "variables1": Complete, "from_str": None, … }
-    map.iter().fold(0,|acc, (_, progress)| {
-        if progress == &value {
-            acc + 1
-        } else {
-            acc
-        }
-    })
+    map.values().filter(|progress| {
+        **progress == value
+    }).count()
 }
 
 fn count_collection_for(collection: &[HashMap<String, Progress>], value: Progress) -> usize {
@@ -55,9 +51,9 @@ fn count_collection_iterator(collection: &[HashMap<String, Progress>], value: Pr
     // `collection` is a slice of hash maps.
     // collection = [{ "variables1": Complete, "from_str": None, … },
     //               { "variables2": Complete, … }, … ]
-    collection.iter().fold(0, |acc, map| {
-        acc + count_iterator(map, value)
-    })
+    collection.iter().map(|map| {
+        count_iterator(map, value)
+    }).sum()
 }
 
 fn main() {
