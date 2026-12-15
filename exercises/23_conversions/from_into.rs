@@ -36,19 +36,19 @@ impl Default for Person {
 impl From<&str> for Person {
     fn from(s: &str) -> Self {
         let mut s_iter = s.split(',');
+        let (Some(name), Some(age), None) = (s_iter.next(), s_iter.next(), s_iter.next()) else {
+            return Self::default();
+        };
 
-        if s_iter.clone().count() == 2 {
-            let name = s_iter.next().unwrap();
-            let age = s_iter.next().unwrap().parse();
-            
-            if name.is_empty() || age.is_err() {
-                return Self::default();
-            }
-            
-            Person { name: name.to_string(), age: age.unwrap() }
-        } else {
-            Self::default()
+        if name.is_empty() {
+            return Self::default();
         }
+
+        let Ok(age) = age.parse() else {
+            return Self::default();
+        };
+        
+        Self { name: name.into(), age }
     }
 }
 
