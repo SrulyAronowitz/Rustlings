@@ -28,14 +28,27 @@ enum IntoColorError {
 impl TryFrom<(i16, i16, i16)> for Color {
     type Error = IntoColorError;
 
-    fn try_from(tuple: (i16, i16, i16)) -> Result<Self, Self::Error> {}
+    fn try_from(tuple: (i16, i16, i16)) -> Result<Self, Self::Error> {
+        let (red, green, blue) = tuple;
+
+        Ok(Color {
+            red: red.try_into().map_err(|_| IntoColorError::IntConversion)?,
+            green: green.try_into().map_err(|_| IntoColorError::IntConversion)?,
+            blue: blue.try_into().map_err(|_| IntoColorError::IntConversion)?,
+        })
+    }
 }
 
 // TODO: Array implementation.
 impl TryFrom<[i16; 3]> for Color {
     type Error = IntoColorError;
 
-    fn try_from(arr: [i16; 3]) -> Result<Self, Self::Error> {}
+    fn try_from(arr: [i16; 3]) -> Result<Self, Self::Error> {
+        let mut iter = arr.iter();
+        let tuple = (*iter.next().unwrap(), *iter.next().unwrap(), *iter.next().unwrap());
+
+        Self::try_from(tuple)
+    }
 }
 
 // TODO: Slice implementation.
@@ -43,7 +56,10 @@ impl TryFrom<[i16; 3]> for Color {
 impl TryFrom<&[i16]> for Color {
     type Error = IntoColorError;
 
-    fn try_from(slice: &[i16]) -> Result<Self, Self::Error> {}
+    fn try_from(slice: &[i16]) -> Result<Self, Self::Error> {
+        let arr: [i16; 3] = slice.try_into().map_err(|_| IntoColorError::BadLen)?;
+        Self::try_from(arr)
+    }
 }
 
 fn main() {
