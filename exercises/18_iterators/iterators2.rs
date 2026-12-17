@@ -5,16 +5,14 @@
 // "hello" -> "Hello"
 fn capitalize_first(input: &str) -> String {
     let mut s = String::new();
-    
+
     let mut chars = input.chars();
 
-    if let Some(first) = chars.next() {
-        s.push(first.to_ascii_uppercase())
+    if let Some(ch) = chars.next() {
+        s.extend(ch.to_uppercase());
     }
 
-    for ch in chars {
-        s.push(ch);
-    } 
+    s.push_str(chars.as_str());
 
     s
 }
@@ -32,7 +30,7 @@ fn capitalize_words_vector(words: &[&str]) -> Vec<String> {
 // slices. Return a single string.
 // ["hello", " ", "world"] -> "Hello World"
 fn capitalize_words_string(words: &[&str]) -> String {
-    capitalize_words_vector(words).join("")
+    capitalize_words_vector(words).concat()
 }
 
 fn main() {
