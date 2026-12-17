@@ -28,11 +28,7 @@ impl Package {
         // TODO: Read the tests that use this method to find out when a package
         // is considered international.
 
-        if self.sender_country != self.recipient_country {
-            true
-        } else {
-            false
-        }
+        self.sender_country != self.recipient_country
     }
 
     // TODO: Add the correct return type to the function signature.
