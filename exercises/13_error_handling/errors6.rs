@@ -45,12 +45,9 @@ impl PositiveNonzeroInteger {
     fn parse(s: &str) -> Result<Self, ParsePosNonzeroError> {
         // TODO: change this to return an appropriate error instead of panicking
         // when `parse()` returns an error.
-        let x = s.parse::<i64>();
+        let x = s.parse::<i64>().map_err(ParsePosNonzeroError::from_parse_int)?;
 
-        match x {
-            Ok(y) => Self::new(y).map_err(ParsePosNonzeroError::from_creation),
-            Err(err) => Err(ParsePosNonzeroError::from_parse_int(err)),
-        }
+        Self::new(x).map_err(ParsePosNonzeroError::from_creation)
     }
 }
 
