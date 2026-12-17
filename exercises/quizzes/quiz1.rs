@@ -12,7 +12,7 @@
 // the quantity bought.
 fn calculate_price_of_apples(quantity: usize) -> usize {
     if quantity > 40 {
-        quantity * 1
+        quantity
     } else {
         quantity * 2
     }
