@@ -30,16 +30,14 @@ use super::Command;
     // TODO: Complete the function as described above.
     // pub fn transformer(input: ???) -> ??? { ??? }
     pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
-        input.iter().map(|(s, command)| {
+        input.into_iter().map(|(mut s, command)| {
             match command {
                 Command::Uppercase => s.to_uppercase(),
                 Command::Trim => s.trim().to_string(),
-                Command::Append(n) => {
-                    let mut new_s = s.to_owned();
-                    
-                    new_s.push_str(&"bar".repeat(*n));
+                Command::Append(n) => {                    
+                    s.push_str(&"bar".repeat(n));
 
-                    new_s
+                    s
                 },
             }
         }).collect()
