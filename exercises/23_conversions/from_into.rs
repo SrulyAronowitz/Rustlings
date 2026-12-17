@@ -47,8 +47,11 @@ impl From<&str> for Person {
         let Ok(age) = age.parse() else {
             return Self::default();
         };
-        
-        Self { name: name.into(), age }
+
+        Self {
+            name: name.into(),
+            age,
+        }
     }
 }
 

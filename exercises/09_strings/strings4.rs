@@ -14,7 +14,7 @@ fn string(arg: String) {
 // or `string(…)` depending on what you think each value is.
 fn main() {
     string_slice("blue");
-    
+
     string("red".to_string());
 
     string(String::from("hi"));

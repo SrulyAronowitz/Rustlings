@@ -53,7 +53,10 @@ impl FromStr for Person {
 
         let age = age.parse().map_err(ParsePersonError::ParseInt)?;
 
-        Ok(Person { name: name.into(), age })
+        Ok(Person {
+            name: name.into(),
+            age,
+        })
     }
 }
 

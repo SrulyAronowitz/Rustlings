@@ -22,11 +22,11 @@ fn build_scores_table(results: &str) -> HashMap<&str, TeamScores> {
     for line in results.lines() {
         let mut split_iterator = line.split(',');
         // NOTE: We use `unwrap` because we didn't deal with error handling yet.
-        let (team_1_name, team_2_name, team_1_score, team_2_score)  = (
-            split_iterator.next().unwrap(), 
-            split_iterator.next().unwrap(), 
-            split_iterator.next().unwrap().parse::<u8>().unwrap(), 
-            split_iterator.next().unwrap().parse::<u8>().unwrap()
+        let (team_1_name, team_2_name, team_1_score, team_2_score) = (
+            split_iterator.next().unwrap(),
+            split_iterator.next().unwrap(),
+            split_iterator.next().unwrap().parse::<u8>().unwrap(),
+            split_iterator.next().unwrap().parse::<u8>().unwrap(),
         );
 
         // TODO: Populate the scores table with the extracted details.

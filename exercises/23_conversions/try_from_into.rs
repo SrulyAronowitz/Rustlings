@@ -33,7 +33,9 @@ impl TryFrom<(i16, i16, i16)> for Color {
 
         Ok(Color {
             red: red.try_into().map_err(|_| IntoColorError::IntConversion)?,
-            green: green.try_into().map_err(|_| IntoColorError::IntConversion)?,
+            green: green
+                .try_into()
+                .map_err(|_| IntoColorError::IntConversion)?,
             blue: blue.try_into().map_err(|_| IntoColorError::IntConversion)?,
         })
     }
@@ -45,7 +47,11 @@ impl TryFrom<[i16; 3]> for Color {
 
     fn try_from(arr: [i16; 3]) -> Result<Self, Self::Error> {
         let mut iter = arr.iter();
-        let tuple = (*iter.next().unwrap(), *iter.next().unwrap(), *iter.next().unwrap());
+        let tuple = (
+            *iter.next().unwrap(),
+            *iter.next().unwrap(),
+            *iter.next().unwrap(),
+        );
 
         Self::try_from(tuple)
     }

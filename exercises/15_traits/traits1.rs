@@ -8,7 +8,7 @@ impl AppendBar for String {
     // TODO: Implement `AppendBar` for the type `String`.
     fn append_bar(mut self) -> Self {
         self.push_str("Bar");
-        
+
         self
     }
 }
